@@ -1,0 +1,49 @@
+{
+  "updated": "2026-12-16",
+  "mods": [
+    {
+      "id": "kgym",
+      "name": "kgym",
+      "description": "使用技能后像飞鱼那样传球：传出的球会在鼠标指定位置（自由出球）或抛物线最高点（辅助进攻）停留一秒。",
+      "author": "Hello World",
+      "version": "1.0.0",
+      "tags": ["职业", "二传"],
+      "download": "https://raw.githubusercontent.com/tieyazida/cyber-volleyball/main/mods/kgym/kgym.zip",
+      "size": 81835,
+      "cover": "https://raw.githubusercontent.com/tieyazida/cyber-volleyball/main/mods/kgym/cover.png"
+    },
+    {
+      "id": "the-world",
+      "name": "the world",
+      "description": "时停五秒，建议替换副攻",
+      "author": "舍予",
+      "version": "1.0.0",
+      "tags": ["职业", "副攻", "技能"],
+      "download": "https://raw.githubusercontent.com/tieyazida/cyber-volleyball/main/mods/the-world/the-world.zip",
+      "size": 1350281,
+      "cover": "https://raw.githubusercontent.com/tieyazida/cyber-volleyball/main/mods/the-world/cover.png"
+    },
+    {
+      "id": "nailong",
+      "name": "奶龙",
+      "description": "奶龙角色 Mod，自带技能音效",
+      "author": "作者名",
+      "version": "1.0.0",
+      "tags": ["职业", "角色"],
+      "download": "https://raw.githubusercontent.com/tieyazida/cyber-volleyball/main/mods/nailong/nailong.zip",
+      "size": 312652,
+      "cover": "https://raw.githubusercontent.com/tieyazida/cyber-volleyball/main/mods/nailong/cover.png"
+    },
+    {
+      "id": "legacy-assist-atk",
+      "name": "LegacyAssistAtk",
+      "description": "把 v0.69.1 辅助进攻的出球方式还原成 v0.54.1 的定点传球，兼容鼠标自由出球。",
+      "author": "LegacyAssistAtk",
+      "version": "1.0.0",
+      "tags": ["辅助功能", "兼容"],
+      "download": "https://raw.githubusercontent.com/tieyazida/cyber-volleyball/main/mods/legacy-assist-atk/LegacyAssistAtk.zip",
+      "size": 6357,
+      "readme": "https://raw.githubusercontent.com/tieyazida/cyber-volleyball/main/mods/legacy-assist-atk/README.md"
+    }
+  ]
+}
