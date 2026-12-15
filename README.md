@@ -2,20 +2,31 @@
 
 一款 2D 排球对战游戏：**3 人一队**的攻防、可建造可击碎的地面、13 个职业与技能、配饰系统、关卡闯关，支持**局域网 / Steam 联机**。
 
-本仓库**只存放发布版与说明**，源码不在此处。
+本仓库**只存放 Android 发布版与说明**，源码不在此处。
 
 ---
 
 ## 下载
 
-前往 [**Releases**](https://github.com/tieyazida/cyber-volleyball/releases/latest) 下载最新版本。
+前往 [**Releases**](https://github.com/tieyazida/cyber-volleyball/releases/latest) 下载最新 APK。
 
 | 平台 | 文件 | 说明 |
 | --- | --- | --- |
-| Android | `赛博排球vX.Y.Z.apk` | 直接安装，需允许「安装未知来源应用」 |
-| Windows / Steam | `赛博排球vX.Y.Z.zip` | 解压后运行 `game.exe`，无需安装 |
+| Android | `cyber-volleyball-vX.Y.Z-android.apk` | 直接安装，需允许「安装未知来源应用」 |
 
-> **Android 版会自动检测更新**：启动后在设置里查看版本，若 GitHub 上有更新版本会提示下载。
+> Windows / Steam 版通过 Steam 分发，不在本仓库提供。
+
+---
+
+## 自动检测更新
+
+Android 版启动后会向 GitHub 查询最新 Release：
+
+- 首页菜单里点 **「检查更新」**（有新版本时会变绿并显示版本号）
+- 弹出面板会列出当前版本、最新版本和更新说明
+- 点 **「前往下载」** 打开浏览器下载 APK，装完即覆盖升级
+
+下载地址会依次尝试 `gh-proxy` 系列镜像，最后回退 GitHub 源站，国内网络也能用。
 
 ---
 
@@ -73,7 +84,6 @@
 | 平台 | 最低配置 |
 | --- | --- |
 | Android | Android 7.0+，ARM64，约 500MB 可用空间 |
-| Windows | Windows 10+，支持 Vulkan 或 OpenGL 3.3 的显卡 |
 
 ---
 
@@ -82,14 +92,14 @@
 **Q：手机安装时提示「应用未安装」？**
 A：确认已允许「安装未知来源应用」，且系统是 Android 7.0 以上、ARM64 架构。
 
-**Q：Steam 版启动报错找不到 `steam_api64.dll`？**
-A：必须解压整个 zip 后运行，不能只把 `game.exe` 单独拿出来。
+**Q：点了「前往下载」浏览器没反应？**
+A：先确认能打开网页；镜像全部不通时会自动跳回 GitHub 发布页，手动下载 APK 即可。
 
 **Q：联机卡顿 / 接不到球？**
 A：优先用有线网络；主机建议上行带宽 ≥ 2Mbps。游戏内已做延迟补偿，客机的拦网、垫球、扣球判定范围会比视觉略宽。
 
 **Q：怎么知道自己是不是最新版？**
-A：首页右下角显示版本号，和 [Releases](https://github.com/tieyazida/cyber-volleyball/releases/latest) 的 tag 对比即可。
+A：首页菜单点「检查更新」即可，面板上会同时显示当前版本和最新版本。
 
 ---
 
@@ -98,7 +108,7 @@ A：首页右下角显示版本号，和 [Releases](https://github.com/tieyazida
 遇到 bug 或有建议，请到 [**Issues**](https://github.com/tieyazida/cyber-volleyball/issues) 反馈，尽量附上：
 
 - 游戏版本号
-- 平台（Android / Windows）与系统版本
+- 设备型号与 Android 版本
 - 复现步骤
 - 截图或录像（回放文件在 `user://` 目录下）
 
