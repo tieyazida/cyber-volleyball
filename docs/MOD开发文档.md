@@ -311,6 +311,10 @@ func uninstall(mod_root: String) -> void:
   * 它**晚于** `reset()`，所以挂在游戏里的东西已经撤掉了，这里只清磁盘；
   * 它只对**被删的那个** Mod 调，不会牵连其他 Mod 的脚本；
   * 删完之后不会再调 `reset()`，别把清理逻辑两边都写。
+- **停用中的 Mod 也会收到 `uninstall()`**：这时没有活实例，`ModLoader` 会临时
+  实例化脚本、只调 `uninstall()`，不会调 `apply()`（停用状态不会被打破）。
+- 同一次删除里 `uninstall()` **只会跑一遍**，重复调用 `ModLoader.uninstall()`
+  直接返回 `false`。清理逻辑不用自己防重入。
 - 兼容写法：实现 `cleanup(root)` 也会被认（早期文档里的名字），
   `uninstall()` 优先。
 
