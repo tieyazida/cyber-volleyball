@@ -79,6 +79,17 @@ Android 版启动后会向 GitHub 查询最新 Release：
 
 ---
 
+## Mod 开发
+
+游戏支持自定义角色、关卡、配饰，以及按键 / 聊天面板 / 自带脚本这类辅助功能。
+
+- 完整开发文档：[docs/MOD开发文档.md](docs/MOD开发文档.md)
+- 可直接安装的最小示例：[docs/mod-example/](docs/mod-example/)
+- 上架：在 GitHub 建一个 `cvmod-<名字>` 的公开仓库，根目录放 `config.json`，
+  玩家在游戏内「设置 → Mod → 模组市场」就能搜到并一键安装
+
+---
+
 ## 系统要求
 
 | 平台 | 最低配置 |
