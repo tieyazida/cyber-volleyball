@@ -1,0 +1,16 @@
+{
+  "mod_name": "辅助功能示例",
+  "description": "自定义按键 + 聊天面板 + 自带脚本的完整例子",
+  "keybinds": [
+    { "action": "ModExampleChat", "keys": ["F7"] },
+    { "action": "ModExampleQuick", "keys": ["Ctrl+F7"] }
+  ],
+  "chat": {
+    "max_lines": 100,
+    "max_length": 200,
+    "font_size": 16,
+    "width": 460,
+    "height": 280
+  },
+  "aux_script": "example_helper.gd"
+}
