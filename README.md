@@ -13,6 +13,7 @@
 | 平台 | 文件 | 说明 |
 | --- | --- | --- |
 | Android | `cyber-volleyball-vX.Y.Z-android.apk` | 直接安装，需允许「安装未知来源应用」 |
+| Linux 服务器 | `cv-roomserver-vX.Y.Z-linux-x86_64.tar.gz` | 自建联机服务器，解压即用 |
 
 > Windows / Steam 版通过 Steam 分发，不在本仓库提供。
 
@@ -73,9 +74,19 @@ Android 版启动后会向 GitHub 查询最新 Release：
 
 - **局域网**：同一网络下自建房间，自动发现
 - **Steam**：通过 Steam 好友邀请（需 Steam 客户端运行）
-- **常驻房间**：连接官方服务器，随时有人机陪你打
+- **官方服务器**：连公网房间服，所有房间都由玩家创建，房主就是建房的人
 
 联机时球的位置、碰撞、得分由主机统一判定，客机本地预测以保证手感。
+
+### 自建服务器
+
+想自己开一台公网服务器，让朋友（或所有人）都能在上面建房？
+
+- 完整开服文档：[docs/开服文档.md](docs/开服文档.md)
+- 现成的服务器包：Releases 里的 `cv-roomserver-vX.Y.Z-linux-x86_64.tar.gz`，解压即可运行
+
+文档覆盖：服务器要求与内存估算、需要的文件、`server_config.ini` 全部配置项、
+systemd 部署、UDP 安全组、swap、验证、控制台命令、升级回滚、常见问题。
 
 ---
 
