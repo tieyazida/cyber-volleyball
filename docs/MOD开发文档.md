@@ -371,6 +371,47 @@ func uninstall(mod_root: String) -> void:
 完整可跑的例子在 `docs/mod-example/`：`config.json` + `README.md` + `example_helper.gd`，
 直接压成 zip 就能装。
 
+### 1.7.1 麦克风权限（语音类 Mod）
+
+Android 的 `RECORD_AUDIO` 是危险权限：APK 里没声明时，运行时申请一定失败，Mod 也改不了
+manifest。游戏现在已经在 Android 包里声明了 `RECORD_AUDIO` 与
+`MODIFY_AUDIO_SETTINGS`（由 `export_presets.cfg` 生成，可用 `aapt2 dump permissions`
+核对），**Mod 只需要在玩家真正开麦前调一次 autoload**：
+
+```gdscript
+var ok: bool = await Microphone.ensure_permission()
+if not ok:
+    return    # 玩家拒绝，提示文案自己决定
+# 这里再去建 AudioStreamMicrophone + AudioEffectCapture
+```
+
+接口（`Game/MicrophonePermission.gd`，autoload 名 `Microphone`）：
+
+| 方法 / 常量 | 说明 |
+|---|---|
+| `await ensure_permission(timeout := 15.0) -> bool` | 未授权时弹系统框并等结果；已授权立刻返回 `true`；非 Android 直接 `true` |
+| `is_granted() -> bool` | 只查状态，不弹框 |
+| `is_supported() -> bool` | 当前平台是否有这套权限（只有 Android 为真） |
+| `permission_resolved(granted: bool)` | 每次有结果时发一次，可用来更新 UI |
+| `ANDROID_PERMISSION` / `ANDROID_PERMISSION_SHORT` | `android.permission.RECORD_AUDIO` / `RECORD_AUDIO`，真机两种写法都认 |
+
+几条必须遵守的约定：
+
+- **不要 `_ready()` 里调**。游戏自己从不主动申请，不玩语音的玩家不该看到权限框；
+  只在玩家点「开麦」/按住说话那一刻调。
+- 被拒绝返回 `false`，不抛错也不重试；要不要再弹由 Mod 决定（Android 第二次可能
+  直接不弹，属系统行为，别写成死循环）。
+- 等待用的是帧数而不是墙钟：系统弹窗盖住时主循环会停，墙钟照走，用时间戳会把
+  「玩家多想了几秒」误判成超时。授权结果在 `NOTIFICATION_APPLICATION_RESUMED` 之后
+  还会多等 6 帧，避免系统状态没来得及刷新。
+- 同帧多次调用共用同一次系统弹窗，不会叠出两个框。
+- 采集与传输不归游戏管：用 Godot 自带 `AudioStreamMicrophone` + `AudioEffectCapture`，
+  走游戏现有的 `multiplayer` 连接即可，不需要 Steam。
+
+> 只有 Android 需要这套。桌面 / Linux 服务器版没有危险权限，`ensure_permission()`
+> 恒为 `true`，调用方不用写平台分支。macOS 预设的 `Info.plist` 用途说明已填好，
+> 但项目目前没有 iOS 目标。
+
 ### 1.8 描述面板（列表小字 / 封面 / README）
 
 装完自动弹一次；之后点列表条目本体（勾选框和删除键除外）也会弹。
